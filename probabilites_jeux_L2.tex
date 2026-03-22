@@ -1,0 +1,738 @@
+\documentclass[12pt,a4paper]{report}
+
+% ── Encodage & langue ──────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ── Mise en page ───────────────────────────────────────────────────────────────
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ── Mathématiques ──────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+
+% ── Graphiques & tableaux ──────────────────────────────────────────────────────
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+
+% ── Couleurs & encadrés ────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems, skins, breakable}
+\usepackage[colorlinks=true, linkcolor=blue!60!black]{hyperref}
+
+% ── Couleurs personnalisées ────────────────────────────────────────────────────
+\definecolor{defcolor}{RGB}{220,240,255}
+\definecolor{thmcolor}{RGB}{255,240,220}
+\definecolor{excolor}{RGB}{230,255,230}
+\definecolor{remcolor}{RGB}{250,230,255}
+\definecolor{mainblue}{RGB}{30,80,160}
+
+% ── Boîtes théoriques colorées ────────────────────────────────────────────────
+\tcbset{
+  defstyle/.style={
+    colback=defcolor, colframe=mainblue!70,
+    fonttitle=\bfseries, title={Définition~##1 — ##2},
+    breakable, arc=3pt
+  },
+  thmstyle/.style={
+    colback=thmcolor, colframe=orange!70!black,
+    fonttitle=\bfseries, title={Théorème~##1 — ##2},
+    breakable, arc=3pt
+  },
+  exstyle/.style={
+    colback=excolor, colframe=green!60!black,
+    fonttitle=\bfseries, title={Exemple~##1 — ##2},
+    breakable, arc=3pt
+  },
+  remstyle/.style={
+    colback=remcolor, colframe=purple!60,
+    fonttitle=\bfseries, title={Remarque~##1 — ##2},
+    breakable, arc=3pt
+  },
+  propstyle/.style={
+    colback=orange!10, colframe=orange!60!black,
+    fonttitle=\bfseries, title={Proposition~##1 — ##2},
+    breakable, arc=3pt
+  }
+}
+
+\newcounter{numthm}[chapter]
+\renewcommand{\thenumthm}{\thechapter.\arabic{numthm}}
+
+\newenvironment{Def}[1]{%
+  \refstepcounter{numthm}%
+  \begin{tcolorbox}[defstyle={\thenumthm}{#1}]}{\end{tcolorbox}}
+
+\newenvironment{Thm}[1]{%
+  \refstepcounter{numthm}%
+  \begin{tcolorbox}[thmstyle={\thenumthm}{#1}]}{\end{tcolorbox}}
+
+\newenvironment{Prop}[1]{%
+  \refstepcounter{numthm}%
+  \begin{tcolorbox}[propstyle={\thenumthm}{#1}]}{\end{tcolorbox}}
+
+\newenvironment{Ex}[1]{%
+  \refstepcounter{numthm}%
+  \begin{tcolorbox}[exstyle={\thenumthm}{#1}]}{\end{tcolorbox}}
+
+\newenvironment{Rem}[1]{%
+  \refstepcounter{numthm}%
+  \begin{tcolorbox}[remstyle={\thenumthm}{#1}]}{\end{tcolorbox}}
+
+% ── En-têtes ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Probabilités dans les jeux d'argent — L2}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Commandes mathématiques ───────────────────────────────────────────────────
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Var}{\mathrm{Var}}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+% ── Page de titre ─────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+
+  \textcolor{mainblue}{\rule{\linewidth}{1.5pt}}\\[0.3cm]
+  {\huge\bfseries\color{mainblue} Probabilités dans les Jeux d'Argent}\\[0.3cm]
+  \textcolor{mainblue}{\rule{\linewidth}{1.5pt}}\\[1cm]
+
+  {\large Rapport mathématique — Licence 2 Mathématiques}\\[2cm]
+
+  \begin{tcolorbox}[colback=defcolor, colframe=mainblue!70, width=0.7\linewidth, arc=6pt]
+    \centering
+    \begin{tabular}{rl}
+      \textbf{Auteurs :}     & Prénom NOM \\[4pt]
+      \textbf{Encadrant :}   & Pr. Prénom NOM \\[4pt]
+      \textbf{UE :}          & Probabilités appliquées \\[4pt]
+      \textbf{Année :}       & 2025–2026
+    \end{tabular}
+  \end{tcolorbox}
+
+  \vfill
+
+  \begin{tikzpicture}
+    \foreach \i in {1,...,6}{
+      \draw[fill=mainblue!20, draw=mainblue] (\i*1.5,0) circle (0.4);
+      \node at (\i*1.5, 0) {\small\textbf{\i}};
+    }
+  \end{tikzpicture}
+
+  \vspace{1cm}
+  {\large Mars 2026}
+\end{titlepage}
+
+% ── Table des matières ────────────────────────────────────────────────────────
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+% ══════════════════════════════════════════════════════════════════════════════
+
+Les jeux d'argent constituent un terrain d'application naturel et concret de la théorie des probabilités. 
+Derrière chaque partie de roulette, chaque mise au poker ou chaque ticket de loterie se cache 
+une structure mathématique précise qui détermine, à long terme, qui gagne et qui perd.
+
+Ce rapport a pour objectif d'exposer le contenu mathématique sous-jacent aux principaux jeux d'argent. 
+Nous y développerons les notions fondamentales de la théorie des probabilités — espérance, variance, 
+loi des grands nombres — et les appliquerons à des jeux concrets : roulette, blackjack, poker et loterie.
+
+Nous montrerons ensuite, à travers la théorie de la ruine du joueur et l'étude des stratégies de mise, 
+que \emph{aucune stratégie ne peut battre un jeu mathématiquement défavorable à long terme}. Ce résultat,
+loin d'être intuitif, repose sur des théorèmes rigoureux que nous démontrerons ou illustrerons tout au long du rapport.
+
+\medskip
+\noindent\textbf{Prérequis supposés :} notions de base en probabilités (espaces probabilisés, variables aléatoires, loi binomiale), calcul différentiel élémentaire, suites et séries.
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Rappels et fondements probabilistes}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\section{Espace de probabilité}
+
+Un jeu d'argent est, au fond, une expérience aléatoire dont on veut quantifier les issues.
+Le cadre mathématique rigoureux est celui de l'espace de probabilité.
+
+\begin{Def}{Espace de probabilité}
+  Un \emph{espace de probabilité} est un triplet $(\Omega, \mathcal{F}, \Prob)$ où :
+  \begin{itemize}
+    \item $\Omega$ est l'\emph{univers}, l'ensemble de toutes les issues possibles ;
+    \item $\mathcal{F}$ est une tribu sur $\Omega$ (ensemble des événements observables) ;
+    \item $\Prob : \mathcal{F} \to [0,1]$ est une mesure de probabilité vérifiant $\Prob(\Omega)=1$ et la $\sigma$-additivité.
+  \end{itemize}
+\end{Def}
+
+\begin{Ex}{Lancer d'un dé équilibré}
+  $\Omega = \{1,2,3,4,5,6\}$, $\mathcal{F} = 2^{\Omega}$ (toutes les parties de $\Omega$), et $\Prob(\{k\}) = \frac{1}{6}$ pour tout $k$. 
+  L'événement « obtenir un nombre pair » vaut $A = \{2,4,6\}$, avec $\Prob(A) = \frac{3}{6} = \frac{1}{2}$.
+\end{Ex}
+
+\section{Probabilité conditionnelle}
+
+Dans de nombreux jeux, la probabilité d'un événement change en fonction des informations déjà disponibles 
+(cartes déjà vues, tours passés, etc.). C'est l'objet de la probabilité conditionnelle.
+
+\begin{Def}{Probabilité conditionnelle}
+  Soient $A, B \in \mathcal{F}$ avec $\Prob(B) > 0$. La \emph{probabilité de $A$ sachant $B$} est :
+  \[
+    \Prob(A \mid B) = \frac{\Prob(A \cap B)}{\Prob(B)}.
+  \]
+\end{Def}
+
+\begin{Ex}{Tirage d'une carte}
+  Dans un jeu de 52 cartes, sachant que la carte tirée est un cœur, quelle est la probabilité que 
+  ce soit un as ? Avec $A = \{\text{as}\}$ et $B = \{\text{cœur}\}$ :
+  \[
+    \Prob(A \mid B) = \frac{\Prob(\text{as de cœur})}{\Prob(\text{cœur})} = \frac{1/52}{13/52} = \frac{1}{13}.
+  \]
+\end{Ex}
+
+\begin{Thm}{Formule de Bayes}
+  Soit $(B_i)_{i=1}^{n}$ une partition de $\Omega$ avec $\Prob(B_i) > 0$. Pour tout événement $A$ avec $\Prob(A)>0$ :
+  \[
+    \Prob(B_k \mid A)
+    = \frac{\Prob(A \mid B_k)\,\Prob(B_k)}{\displaystyle\sum_{i=1}^{n}\Prob(A \mid B_i)\,\Prob(B_i)}.
+  \]
+  Ce théorème permet de \emph{mettre à jour} une probabilité à la lumière d'une nouvelle information.
+\end{Thm}
+
+\section{Variables aléatoires et lois classiques}
+
+\begin{Def}{Variable aléatoire discrète}
+  Une \emph{variable aléatoire discrète} est une application $X : \Omega \to \R$ prenant un nombre 
+  fini ou dénombrable de valeurs. Sa \emph{loi} est entièrement déterminée par les valeurs $\Prob(X = x_k)$.
+\end{Def}
+
+\begin{Def}{Loi binomiale $\mathcal{B}(n,p)$}
+  Si l'on répète $n$ fois une épreuve de Bernoulli (succès avec probabilité $p$, échec avec probabilité $q = 1-p$), 
+  le nombre de succès $X$ suit la loi $\mathcal{B}(n,p)$ :
+  \[
+    \Prob(X = k) = \binom{n}{k} p^k q^{n-k}, \quad k \in \{0, 1, \ldots, n\}.
+  \]
+\end{Def}
+
+\begin{Ex}{Paris répétés à la roulette}
+  Un joueur mise 10 fois sur « Rouge » à la roulette européenne ($p = 18/37$). 
+  La probabilité de gagner exactement 6 fois est :
+  \[
+    \Prob(X=6) = \binom{10}{6}\left(\frac{18}{37}\right)^6\left(\frac{19}{37}\right)^4 \approx 20{,}5\%.
+  \]
+\end{Ex}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Espérance, variance et avantage de la maison}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\section{Espérance mathématique}
+
+\begin{Def}{Espérance d'une variable aléatoire discrète}
+  L'\emph{espérance} de $X$, notée $\E[X]$, est la moyenne pondérée de ses valeurs :
+  \[
+    \E[X] = \sum_{k} x_k \, \Prob(X = x_k).
+  \]
+  Elle représente la valeur \emph{moyenne} que prend $X$ sur un grand nombre de réalisations.
+\end{Def}
+
+\begin{Prop}{Propriétés de l'espérance}
+  Pour toutes variables aléatoires $X, Y$ et tous réels $a, b$ :
+  \begin{itemize}
+    \item \textbf{Linéarité :} $\E[aX + b] = a\,\E[X] + b$ ;
+    \item \textbf{Additivité :} $\E[X + Y] = \E[X] + \E[Y]$ (sans condition d'indépendance) ;
+    \item \textbf{Loi binomiale :} si $X \sim \mathcal{B}(n,p)$, alors $\E[X] = np$.
+  \end{itemize}
+\end{Prop}
+
+\section{Gain espéré et avantage de la maison}
+
+Notons $G$ le gain aléatoire d'un joueur pour une mise unitaire dans un jeu donné.
+
+\begin{Def}{Avantage de la maison (House Edge)}
+  L'\emph{avantage de la maison} est défini par :
+  \[
+    \mathrm{HE} = -\E[G] \times 100\%.
+  \]
+  Lorsque $\E[G] < 0$, le jeu est \emph{défavorable} au joueur : la maison gagne en moyenne à chaque pari.
+\end{Def}
+
+\begin{Ex}{Roulette européenne — pari en plein}
+  La roulette européenne comporte 37 cases (numéros 0 à 36). Un pari en \emph{plein} sur un numéro 
+  rapporte $35$ fois la mise si ce numéro sort, et fait perdre la mise sinon :
+  \[
+    G = \begin{cases} +35 & \text{avec probabilité } \frac{1}{37}, \\ -1 & \text{avec probabilité } \frac{36}{37}. \end{cases}
+  \]
+  \[
+    \E[G] = 35 \times \frac{1}{37} + (-1) \times \frac{36}{37}
+           = \frac{35 - 36}{37} = -\frac{1}{37} \approx -0{,}027.
+  \]
+  Ainsi $\mathrm{HE}_{\text{européenne}} = \frac{1}{37} \approx 2{,}70\%$.
+\end{Ex}
+
+\begin{Prop}{Universalité du House Edge à la roulette}
+  Pour tout pari couvrant $k$ numéros sur la roulette européenne (gain net $\frac{36-k}{k}$ en cas de victoire) :
+  \[
+    \E[G] = \frac{36-k}{k}\cdot\frac{k}{37} - 1\cdot\frac{37-k}{37} = -\frac{1}{37},
+  \]
+  quel que soit $k \in \{1, \ldots, 36\}$. L'avantage de la maison est donc toujours de $\approx 2{,}70\%$.
+\end{Prop}
+
+\begin{center}
+\begin{tabular}{lcccc}
+  \toprule
+  \textbf{Type de pari} & \textbf{Numéros couverts} & \textbf{Probabilité} & \textbf{Gain net} & $\E[G]$ \\
+  \midrule
+  Plein       & 1  & $1/37$   & $35$ & $-1/37$ \\
+  Cheval      & 2  & $2/37$   & $17$ & $-1/37$ \\
+  Transversale & 3 & $3/37$   & $11$ & $-1/37$ \\
+  Carré       & 4  & $4/37$   & $8$  & $-1/37$ \\
+  Douzaine    & 12 & $12/37$  & $2$  & $-1/37$ \\
+  Passe/Manque & 18 & $18/37$ & $1$  & $-1/37$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{Rem}{Roulette américaine}
+  La roulette américaine comporte deux cases zéros ($0$ et $00$), soit 38 cases au total.
+  Pour un pari en plein :
+  \[
+    \E[G] = 35 \times \frac{1}{38} - 1 \times \frac{37}{38} = -\frac{2}{38} \approx -0{,}053.
+  \]
+  $\mathrm{HE}_{\text{américaine}} \approx 5{,}26\%$, soit \emph{deux fois plus élevé} qu'en version européenne.
+\end{Rem}
+
+\section{Variance et volatilité du jeu}
+
+L'espérance seule ne suffit pas à caractériser un jeu : deux jeux peuvent avoir la même espérance 
+mais des fluctuations très différentes. C'est le rôle de la variance.
+
+\begin{Def}{Variance et écart-type}
+  La \emph{variance} de $X$ mesure la dispersion autour de la moyenne :
+  \[
+    \Var(X) = \E\!\left[(X - \E[X])^2\right] = \E[X^2] - (\E[X])^2.
+  \]
+  L'\emph{écart-type} est $\sigma_X = \sqrt{\Var(X)}$. Il s'exprime dans la même unité que $X$.
+\end{Def}
+
+\begin{Ex}{Comparaison : pari simple vs. pari en plein (roulette)}
+  \textbf{Pari simple} (Rouge/Noir, $p = 18/37$) : $\E[G] = -1/37$, $\Var(G) \approx 0{,}997$.\\[4pt]
+  \textbf{Pari en plein} ($p = 1/37$) : $\E[G] = -1/37$, 
+  \[
+  \Var(G) = 35^2 \cdot \frac{1}{37} + 1 \cdot \frac{36}{37} - \frac{1}{37^2} \approx 33{,}2.
+  \]
+  La même espérance cache une volatilité \emph{33 fois plus grande} pour le pari en plein.
+  Le joueur peut gagner beaucoup en peu de coups, mais les fluctuations sont énormes.
+\end{Ex}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Loi des grands nombres et convergence à long terme}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\section{La loi des grands nombres}
+
+\begin{Thm}{Loi des grands nombres faible (Khintchine)}
+  Soient $(X_i)_{i \geq 1}$ des variables aléatoires \emph{indépendantes et identiquement distribuées} (i.i.d.) 
+  d'espérance $\mu = \E[X_1]$ finie. On note $\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$ la moyenne empirique.
+  Alors pour tout $\varepsilon > 0$ :
+  \[
+    \Prob\!\left(|\bar{X}_n - \mu| > \varepsilon\right) \xrightarrow[n \to \infty]{} 0.
+  \]
+  La moyenne empirique \emph{converge en probabilité} vers l'espérance théorique.
+\end{Thm}
+
+Ce théorème fondamental traduit l'idée intuitive que, sur un grand nombre de répétitions, 
+la fréquence observée converge vers la probabilité théorique.
+
+\begin{Prop}{Preuve simplifiée via l'inégalité de Bienaymé-Chebyshev}
+  Si $\Var(X_1) = \sigma^2 < \infty$, alors $\Var(\bar{X}_n) = \frac{\sigma^2}{n}$. 
+  L'inégalité de Bienaymé-Chebyshev donne :
+  \[
+    \Prob\!\left(|\bar{X}_n - \mu| > \varepsilon\right) 
+    \leq \frac{\Var(\bar{X}_n)}{\varepsilon^2} = \frac{\sigma^2}{n\varepsilon^2} \xrightarrow[n\to\infty]{} 0.
+  \]
+\end{Prop}
+
+\begin{Ex}{Application au casino}
+  Pour des mises en plein à la roulette européenne, $\mu = -1/37$. 
+  Après $n = 10\,000$ paris, la perte moyenne observée est très proche de $1/37 \approx 2{,}7\%$ de la mise totale.
+  La probabilité que la fréquence de gain s'écarte de plus de $1\%$ de sa valeur théorique est bornée par :
+  \[
+    \frac{33{,}2}{10\,000 \times (0{,}01)^2} = \frac{33{,}2}{1} = 33{,}2\%.
+  \]
+  Ce chiffre diminue à mesure que $n$ augmente, jusqu'à tendre vers zéro.
+\end{Ex}
+
+\section{Le théorème central limite}
+
+Le théorème central limite (TCL) affine la LGN en précisant la \emph{distribution} des fluctuations.
+
+\begin{Thm}{Théorème central limite (Lindeberg-Lévy)}
+  Soient $(X_i)$ i.i.d. d'espérance $\mu$ et de variance $\sigma^2 < \infty$. 
+  Posons $S_n = X_1 + \cdots + X_n$. Alors :
+  \[
+    \frac{S_n - n\mu}{\sigma\sqrt{n}} \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{N}(0,1).
+  \]
+  Le gain total centré et normalisé converge en loi vers une loi normale standard.
+\end{Thm}
+
+\begin{Ex}{Interprétation pour un joueur}
+  Après $n$ parties de roulette (pari simple, $\mu = -1/37$, $\sigma \approx 1$), le gain total $S_n$ 
+  est approximativement distribué selon $\mathcal{N}(n\mu,\, n\sigma^2)$. 
+  La perte attendue est $n/37$ et les fluctuations sont d'ordre $\sqrt{n}$.
+  Pour compenser sa perte moyenne $n/37$, le joueur a besoin d'une fluctuation positive d'ordre $n/37$, 
+  ce qui correspond à un nombre de déviations standard de :
+  \[
+    \frac{n/37}{\sqrt{n}} = \frac{\sqrt{n}}{37} \xrightarrow[n\to\infty]{} +\infty.
+  \]
+  La probabilité d'un tel événement tend donc vers \textbf{0} : plus on joue longtemps, 
+  moins on a de chances d'être gagnant.
+\end{Ex}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Analyse mathématique de jeux concrets}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\section{Le Blackjack — un jeu où la stratégie compte}
+
+Le Blackjack est remarquable car l'avantage de la maison dépend de la stratégie adoptée par le joueur.
+
+\subsection{Règles et modélisation}
+
+Chaque joueur cherche à approcher 21 sans le dépasser. Il peut \emph{tirer} (demander une carte) 
+ou \emph{rester}. L'état du jeu est décrit par le couple $(\text{main du joueur}, \text{carte visible du croupier})$.
+
+\begin{Def}{Stratégie de base}
+  La \emph{stratégie de base} est la fonction $\pi^* : (\text{main}, \text{carte croupier}) \to \{\text{Tirer}, \text{Rester}, \text{Doubler}, \text{Séparer}\}$ 
+  qui maximise l'espérance de gain pour chaque configuration, sans utiliser d'information sur les cartes restantes.
+\end{Def}
+
+Sous la stratégie de base optimale, calculée par programmation dynamique, le House Edge tombe à :
+\[
+  \mathrm{HE}_{\text{Blackjack}} \approx 0{,}5\%.
+\]
+C'est l'un des avantages de maison les plus faibles parmi tous les jeux de casino.
+
+\subsection{Comptage de cartes — méthode Hi-Lo}
+
+La méthode Hi-Lo consiste à attribuer un score $c_i$ à chaque carte vue :
+\[
+  c_i = \begin{cases}
+    +1 & \text{si la carte a une valeur dans } \{2,3,4,5,6\}, \\
+     0 & \text{si la carte a une valeur dans } \{7,8,9\}, \\
+    -1 & \text{si la carte est un } \{10, \text{Valet}, \text{Dame}, \text{Roi}, \text{As}\}.
+  \end{cases}
+\]
+
+On calcule le \emph{vrai compte} :
+\[
+  \mathrm{TC} = \frac{\displaystyle\sum_{\text{cartes vues}} c_i}{\text{nombre de demi-sabots restants}}.
+\]
+
+\begin{Prop}{Impact du vrai compte sur l'espérance}
+  L'avantage du joueur varie approximativement comme :
+  \[
+    \mathrm{Avantage} \approx -0{,}5\% + 0{,}5\% \times \mathrm{TC}.
+  \]
+  Pour $\mathrm{TC} \geq 2$, l'avantage devient positif : le joueur est mathématiquement favorisé.
+\end{Prop}
+
+Le comptage de cartes n'est pas illégal mais est interdit en casino, qui utilise des sabots multi-jeux 
+et surveille les comportements atypiques (hausses de mise corrélées au compte).
+
+\section{Le Poker — décisions par l'espérance}
+
+Contrairement aux autres jeux de casino, au poker les joueurs s'affrontent entre eux. 
+La profitabilité d'une décision se mesure par son espérance de gain.
+
+\begin{Def}{Outs et probabilité d'amélioration}
+  Un \emph{out} est une carte dont le tirage améliore la main du joueur. Si le joueur a $k$ outs 
+  parmi $N$ cartes inconnues restantes, la probabilité d'en tirer au moins un sur les $r$ prochaines cartes est :
+  \[
+    p_{\text{out}} = 1 - \frac{\binom{N-k}{r}}{\binom{N}{r}}.
+  \]
+\end{Def}
+
+\begin{Def}{Pot Odds}
+  Les \emph{pot odds} sont le ratio entre la mise à égaler $m$ et le pot total $P + m$ :
+  \[
+    \mathrm{PO} = \frac{m}{P + m}.
+  \]
+  Appeler est rentable si et seulement si la probabilité de gagner $p$ vérifie $p > \mathrm{PO}$.
+\end{Def}
+
+\begin{Ex}{Tirage couleur au Texas Hold'em}
+  Après le \emph{flop}, un joueur possède 4 cartes de cœur. Il lui manque une carte pour réaliser une 
+  couleur. Il reste 2 cartes à venir et $N = 47$ cartes inconnues, dont $k = 9$ cœurs favorables. 
+  \[
+    p = 1 - \frac{\binom{38}{2}}{\binom{47}{2}} = 1 - \frac{703}{1081} = \frac{378}{1081} \approx 34{,}97\%.
+  \]
+  Si le pot est $100\,\text{€}$ et la mise à égaler est $20\,\text{€}$ :
+  \[
+    \mathrm{PO} = \frac{20}{120} \approx 16{,}7\% < 34{,}97\%.
+  \]
+  L'appel est donc rentable : l'espérance de gain est positive.
+\end{Ex}
+
+\section{La Loterie — probabilités astronomiquement faibles}
+
+\begin{Ex}{Loto français : 5 numéros parmi 49 + 1 numéro chance parmi 10}
+  La probabilité de remporter le jackpot est :
+  \[
+    p_{\text{jackpot}} = \frac{1}{\dbinom{49}{5} \times 10}
+    = \frac{1}{1\,906\,884 \times 10} = \frac{1}{19\,068\,840} \approx 5{,}2 \times 10^{-8}.
+  \]
+  Pour une grille à $2{,}20\,\text{€}$, le taux de redistribution est d'environ $55\%$, ce qui donne 
+  une espérance de gain de $0{,}55 \times 2{,}20 - 2{,}20 = -0{,}99\,\text{€}$ par grille.
+  
+  \medskip
+  \textbf{Retour au joueur :} $\E[G] \approx -0{,}99\,\text{€}$ pour $2{,}20\,\text{€}$ misés, soit un 
+  $\mathrm{HE} \approx 45\%$, le plus élevé de tous les jeux étudiés.
+\end{Ex}
+
+\begin{center}
+\begin{tabular}{lcc}
+  \toprule
+  \textbf{Jeu} & \textbf{House Edge} & \textbf{Probabilité de gagner} \\
+  \midrule
+  Blackjack (stratégie de base) & $\approx 0{,}5\%$  & $\approx 49{,}75\%$ \\
+  Roulette européenne            & $\approx 2{,}70\%$ & Dépend du pari \\
+  Roulette américaine            & $\approx 5{,}26\%$ & Dépend du pari \\
+  Machines à sous                & $5$ à $15\%$       & Variable \\
+  Loterie                        & $\approx 45\%$     & $\approx 5{,}2\times 10^{-8}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Théorie de la ruine du joueur}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\section{Modèle de marche aléatoire}
+
+\begin{Def}{Marche aléatoire simple}
+  On modélise la fortune d'un joueur par une suite $(S_n)_{n \geq 0}$ telle que $S_0 = s$ et :
+  \[
+    S_n = s + \sum_{i=1}^n X_i,
+  \]
+  où les $X_i$ sont i.i.d. avec $\Prob(X_i = +1) = p$ (victoire) et $\Prob(X_i = -1) = q = 1-p$ (défaite).
+  Dans un casino, on a toujours $p < q < \frac{1}{2}$.
+\end{Def}
+
+Le joueur souhaite atteindre un capital cible $N$ avant d'être ruiné (fortune nulle). Le casino, 
+lui, dispose d'un capital $N - s$ (supposé très grand, voire infini).
+
+\section{Probabilité de ruine}
+
+\begin{Thm}{Probabilité de ruine du joueur}
+  Notons $\psi(s) = \Prob(\text{le joueur est ruiné} \mid S_0 = s)$. Par la propriété de Markov :
+  \[
+    \psi(s) = p\,\psi(s+1) + q\,\psi(s-1), \quad \psi(0) = 1, \quad \psi(N) = 0.
+  \]
+  La solution de cette équation de récurrence est, pour $p \neq q$ :
+  \[
+    \psi(s) = \frac{\left(\frac{q}{p}\right)^s - \left(\frac{q}{p}\right)^N}{1 - \left(\frac{q}{p}\right)^N}.
+  \]
+  Quand $N \to +\infty$ (casino au capital infini) et $p < q$ :
+  \[
+    \boxed{\psi(s) \xrightarrow[N \to \infty]{} \left(\frac{q}{p}\right)^s > 1 \implies \psi(s) = 1.}
+  \]
+  \textbf{La ruine est certaine, quelle que soit la fortune initiale du joueur.}
+\end{Thm}
+
+\begin{proof}[Résolution de la récurrence]
+  L'équation $\psi(s) = p\,\psi(s+1) + q\,\psi(s-1)$ est linéaire d'ordre 2. On cherche des solutions de la forme $\psi(s) = r^s$. L'équation caractéristique est :
+  \[
+    pr^2 - r + q = 0 \implies r = 1 \quad \text{ou} \quad r = \frac{q}{p}.
+  \]
+  Si $p \neq q$, la solution générale est $\psi(s) = A + B\left(\frac{q}{p}\right)^s$.
+  Les conditions aux bords $\psi(0)=1$ et $\psi(N)=0$ donnent le résultat annoncé.
+\end{proof}
+
+\begin{Ex}{Calcul numérique}
+  Un joueur entre en casino avec $s = 100\,\text{€}$ et veut doubler sa mise ($N = 200\,\text{€}$). 
+  Il joue à la roulette européenne sur Rouge/Noir ($p = 18/37$, $q = 19/37$) :
+  \[
+    \frac{q}{p} = \frac{19}{18} \approx 1{,}0556.
+  \]
+  \[
+    \psi(100) = \frac{(19/18)^{100} - (19/18)^{200}}{1 - (19/18)^{200}} \approx 1 - \frac{1}{(19/18)^{100}} \approx 1 - e^{-5{,}4} \approx 99{,}5\%.
+  \]
+  Il a moins de $0{,}5\%$ de chance de doubler son capital avant d'être ruiné.
+\end{Ex}
+
+\section{Temps moyen avant la ruine}
+
+\begin{Prop}{Durée espérée de jeu}
+  Le temps moyen avant la ruine (ou l'atteinte de $N$), noté $T_s$, satisfait pour $p \neq 1/2$ :
+  \[
+    T_s = \frac{1}{q-p}\left[s - N \cdot \frac{1-(q/p)^s}{1-(q/p)^N}\right].
+  \]
+  Quand $N \to \infty$ et $p < 1/2$, on obtient $T_s \to \frac{s}{q-p}$.
+  Le joueur est ruiné en un temps \emph{fini en espérance}, proportionnel à sa fortune initiale.
+\end{Prop}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Stratégies de mise : illusions et réalités}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\section{La martingale classique}
+
+\begin{Def}{Stratégie martingale}
+  Le joueur mise initialement $1\,\text{€}$. Après chaque défaite, il double sa mise. 
+  Il s'arrête dès la première victoire. La suite des mises est : $1, 2, 4, 8, \ldots, 2^{n-1}$.
+\end{Def}
+
+\begin{Prop}{Analyse du gain}
+  Si la première victoire arrive au $n$-ième essai, le gain net total est :
+  \[
+    G = 2^{n-1} - \underbrace{(1 + 2 + \cdots + 2^{n-2})}_{= 2^{n-1}-1} = 1\,\text{€}.
+  \]
+  En apparence, la stratégie garantit un gain de $1\,\text{€}$ à terme. Cependant, 
+  la probabilité de subir $n$ défaites consécutives est $q^n$, et la perte accumulée serait alors :
+  \[
+    L_n = 2^n - 1.
+  \]
+  Pour $n = 10$ défaites consécutives (probabilité $\approx 0{,}17\%$), la mise nécessaire est 
+  $2^{10} = 1\,024\,\text{€}$ pour un gain potentiel de $1\,\text{€}$.
+\end{Prop}
+
+\begin{Thm}{Impossibilité de battre un jeu défavorable (Doob)}
+  Soit $(S_n)$ la fortune d'un joueur dans un jeu de gain espéré $\mu = \E[X_1] < 0$. 
+  Pour \emph{tout} temps d'arrêt $\tau$ (stratégie de sortie) avec $\E[\tau] < \infty$ :
+  \[
+    \E[S_\tau] = s + \E[\tau]\cdot\mu < s.
+  \]
+  Aucune règle de mise fondée sur l'historique ne peut rendre un jeu défavorable rentable.
+\end{Thm}
+
+Ce théorème, conséquence du théorème d'arrêt de Doob pour les surmartingales, est la réponse 
+mathématique définitive à toutes les « stratégies miracles ».
+
+\begin{Rem}{Limites pratiques de la martingale}
+  En pratique, les casinos imposent des \emph{limites de mise} (par exemple : minimum $5\,\text{€}$, 
+  maximum $500\,\text{€}$). Avec ces limites, la martingale cesse de fonctionner après 
+  $\lfloor\log_2(500/5)\rfloor = 6$ doublings consécutifs, après quoi la perte est certaine.
+\end{Rem}
+
+\section{Le critère de Kelly}
+
+Dans les rares situations où le joueur a un avantage (paris sportifs avec une estimation propre, 
+certaines configurations au Blackjack), la question devient : quelle fraction $f$ de sa fortune miser ?
+
+\begin{Def}{Critère de Kelly}
+  Pour un pari à cote $b$ (gain de $b$ fois la mise en cas de victoire) et probabilité de gain $p$, 
+  la fraction optimale de la fortune est :
+  \[
+    f^* = \frac{bp - (1-p)}{b} = p - \frac{1-p}{b}.
+  \]
+  Cette fraction maximise le taux de croissance logarithmique de la fortune sur le long terme.
+\end{Def}
+
+\begin{Rem}{Condition d'applicabilité}
+  Le critère de Kelly n'est applicable que si $f^* > 0$, c'est-à-dire si $\E[G] = bp - (1-p) > 0$. 
+  Dans un casino où $\E[G] < 0$, $f^*$ est négatif : le joueur optimal ne devrait pas miser du tout.
+\end{Rem}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+% ══════════════════════════════════════════════════════════════════════════════
+
+Ce rapport a mis en lumière la structure mathématique qui gouverne les jeux d'argent. 
+Les principaux résultats peuvent se résumer ainsi :
+
+\medskip
+\begin{tcolorbox}[colback=defcolor, colframe=mainblue!70, arc=6pt, title={\bfseries Synthèse des résultats}]
+  \begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}]
+    \item \textbf{Espérance négative universelle.} Tout jeu de casino est conçu de sorte que $\E[G] < 0$. 
+          Le House Edge représente le pourcentage de la mise que le casino gagne en moyenne à chaque tour.
+    \item \textbf{Convergence certaine vers la perte.} La loi des grands nombres garantit que, sur un 
+          grand nombre de parties, la perte observée converge vers la perte théorique.
+    \item \textbf{La ruine est certaine.} La théorie de la ruine prouve qu'un joueur aux ressources finies 
+          face à un casino aux ressources quasi-illimitées finira toujours par être ruiné.
+    \item \textbf{Aucune stratégie ne fonctionne.} Le théorème d'arrêt de Doob ferme définitivement la 
+          porte à toute stratégie de mise prétendant battre un jeu défavorable.
+    \item \textbf{La stratégie peut réduire les pertes.} Au Blackjack, la stratégie de base réduit le 
+          House Edge à $\approx 0{,}5\%$. Le critère de Kelly optimise la gestion du capital quand 
+          l'avantage est positif.
+  \end{enumerate}
+\end{tcolorbox}
+
+\medskip
+La probabilité ne donne pas de recette pour gagner — elle démontre rigoureusement \emph{pourquoi} on perd. 
+C'est en cela qu'elle est, paradoxalement, l'outil le plus précieux pour tout joueur éclairé.
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+\appendix
+\chapter{Inégalité de Bienaymé-Chebyshev et applications}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{Thm}{Inégalité de Bienaymé-Chebyshev}
+  Pour toute variable aléatoire $X$ d'espérance $\mu$ et de variance $\sigma^2$ finie, pour tout $\varepsilon > 0$ :
+  \[
+    \Prob(|X - \mu| \geq \varepsilon) \leq \frac{\sigma^2}{\varepsilon^2}.
+  \]
+\end{Thm}
+
+\begin{proof}
+  \[
+    \sigma^2 = \E[(X-\mu)^2] \geq \E[(X-\mu)^2 \cdot \mathbf{1}_{|X-\mu|\geq\varepsilon}]
+    \geq \varepsilon^2 \cdot \Prob(|X-\mu|\geq\varepsilon).
+  \]
+  On conclut en divisant par $\varepsilon^2$.
+\end{proof}
+
+\begin{Prop}{Borne sur la probabilité de gain après $n$ parties}
+  Après $n$ parties indépendantes de gain moyen $\mu < 0$ et variance $\sigma^2$, 
+  la probabilité que le joueur soit gagnant est bornée par :
+  \[
+    \Prob(S_n > 0) = \Prob(S_n - n\mu > -n\mu) \leq \frac{\sigma^2}{n\mu^2} \xrightarrow[n\to\infty]{} 0.
+  \]
+\end{Prop}
+
+\chapter{Formulaire récapitulatif}
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Formule} & \textbf{Expression} \\
+    \midrule
+    Espérance (loi discrète) & $\E[X] = \displaystyle\sum_k x_k \Prob(X=x_k)$ \\
+    Loi binomiale $\mathcal{B}(n,p)$ & $\Prob(X=k) = \binom{n}{k}p^k(1-p)^{n-k}$, $\E[X]=np$ \\
+    Variance & $\Var(X) = \E[X^2] - (\E[X])^2$ \\
+    Prob. conditionnelle & $\Prob(A\mid B) = \Prob(A\cap B)/\Prob(B)$ \\
+    Formule de Bayes & $\Prob(B_k\mid A) = \dfrac{\Prob(A\mid B_k)\Prob(B_k)}{\sum_i \Prob(A\mid B_i)\Prob(B_i)}$ \\
+    House Edge & $\mathrm{HE} = -\E[G]\times 100\%$ \\
+    Pot Odds & $\mathrm{PO} = m/(P+m)$ \\
+    Critère de Kelly & $f^* = p - (1-p)/b$ \\
+    Probabilité de ruine & $\psi(s) = (q/p)^s$ (pour $N\to\infty$, $p<q$) \\
+    Bienaymé-Chebyshev & $\Prob(|X-\mu|\geq\varepsilon) \leq \sigma^2/\varepsilon^2$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\end{document}
