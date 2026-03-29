@@ -12,6 +12,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{float}
+\usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{mdframed}
@@ -55,21 +56,35 @@
  
 \begin{titlepage}
   \centering
-  \vspace*{3cm}
- 
-  {\Large Université — Licence 2}\\[0.3cm]
-  {\large UE Méthodologie scientifique}\\[2cm]
- 
-  \rule{\linewidth}{0.6pt}\\[0.5cm]
-  {\huge\bfseries Probabilités dans les jeux d'argent}\\[0.4cm]
-  \rule{\linewidth}{0.6pt}\\[2.5cm]
- 
-  {\large
-  SIAMMOUR Yanis\\[0.3cm]
-  TAKBOU Yanis\\[0.3cm]
-  MAKHTOUR Adem
-  }\\[3cm]
- 
+  \vspace*{1.2cm}
+
+  \includegraphics[width=0.2\textwidth]{images/unimes.jpg}\\[0.9cm]
+
+  {\Large\bfseries Université de nimes Licence 2 Mathématiques}\\[0.25cm]
+  {\large UE Méthodologie scientifique}\\[1.8cm]
+
+  {\Huge\bfseries Probabilités dans les jeux d'argent}\\[0.35cm]
+  \rule{0.72\linewidth}{0.9pt}\\[1.3cm]
+
+  \begin{mdframed}[roundcorner=6pt, linecolor=bordure, backgroundcolor=gris, linewidth=1pt, leftmargin=1.4cm, rightmargin=1.4cm]
+    \centering
+    {\large\textbf{Professeur encadreur}}\\[0.25cm]
+    {\Large Charles Condevaux}\\[0.8cm]
+    {\large\textbf{Auteurs}}\\[0.25cm]
+    SIAMMOUR Yanis\\[0.15cm]
+    TAKBOU Yanis\\[0.15cm]
+    MAKHTOUR Adem
+  \end{mdframed}
+
+  \vfill
+
+  \begin{mdframed}[roundcorner=6pt, linecolor=bordure, backgroundcolor=white, linewidth=1pt, leftmargin=1.4cm, rightmargin=1.4cm]
+    \centering
+    {\large\textbf{Code source (GitHub)}}\\[0.2cm]
+    \href{https://github.com/yanissiammour/LATEX}{\texttt{https://github.com/yanissiammour/LATEX}}
+  \end{mdframed}
+
+  \vspace{0.9cm}
   {\normalsize Mars 2026}
 \end{titlepage}
  
@@ -85,12 +100,12 @@ Les jeux d'argent sont souvent perçus comme une affaire de chance. En réalité
 des lois mathématiques précises qui déterminent, à long terme, qui gagne et qui perd.
  
 Dans ce rapport, nous montrons comment la théorie des probabilités permet de comprendre la structure
-de ces jeux : calcul des gains espérés, convergence à long terme, risque de ruine, et limites
-de toute stratégie de mise. Nous nous appuierons sur des exemples concrets — roulette, blackjack,
-poker et loterie — pour illustrer chaque notion.
+de ces jeux: calcul des gains espérés, convergence à long terme, risque de ruine, et limites
+de toute stratégie de mise. Nous nous appuierons sur des exemples concrets: roulette, blackjack,
+poker et loterie, pour illustrer chaque notion.
  
 \medskip
-\noindent\textbf{Prérequis :} notions de base en probabilités (espaces probabilisés, variables
+\noindent\textbf{Prérequis:} notions de base en probabilités (espaces probabilisés, variables
 aléatoires, loi binomiale), suites numériques.
  
 \newpage
@@ -99,15 +114,15 @@ aléatoires, loi binomiale), suites numériques.
  
 \subsection{Espace de probabilité}
  
-Un jeu d'argent est une expérience aléatoire : on veut modéliser l'ensemble des issues
+Un jeu d'argent est une expérience aléatoire: on veut modéliser l'ensemble des issues
 possibles et leur attribuer des probabilités. Le cadre formel est le suivant.
  
 \begin{defi}[Espace de probabilité]
-  Un \emph{espace de probabilité} est un triplet $(\Omega, \mathcal{F}, \Prob)$ où :
+  Un \emph{espace de probabilité} est un triplet $(\Omega, \mathcal{F}, \Prob)$ où:
   \begin{itemize}[noitemsep]
     \item $\Omega$ est l'ensemble de toutes les issues possibles ;
     \item $\mathcal{F}$ est l'ensemble des événements (une tribu sur $\Omega$) ;
-    \item $\Prob : \mathcal{F} \to [0,1]$ vérifie $\Prob(\Omega) = 1$ et la $\sigma$-additivité.
+    \item $\Prob: \mathcal{F} \to [0,1]$ vérifie $\Prob(\Omega) = 1$ et la $\sigma$-additivité.
   \end{itemize}
 \end{defi}
  
@@ -122,7 +137,7 @@ Dans beaucoup de jeux, les probabilités changent au fil des tours (cartes déj�
 des lancers). La probabilité conditionnelle formalise cela.
  
 \begin{defi}[Probabilité conditionnelle]
-  Soient $A, B$ deux événements avec $\Prob(B) > 0$. On définit :
+  Soient $A, B$ deux événements avec $\Prob(B) > 0$. On définit:
   \[
     \Prob(A \mid B) = \frac{\Prob(A \cap B)}{\Prob(B)}.
   \]
@@ -130,7 +145,7 @@ des lancers). La probabilité conditionnelle formalise cela.
  
 \begin{ex}
   Dans un jeu de 52 cartes, sachant que la carte tirée est un cœur,
-  la probabilité que ce soit un as est :
+  la probabilité que ce soit un as est:
   \[
     \Prob(\text{as} \mid \text{cœur}) = \frac{1/52}{13/52} = \frac{1}{13}.
   \]
@@ -138,7 +153,7 @@ des lancers). La probabilité conditionnelle formalise cela.
  
 \begin{theo}[Formule de Bayes]
   Soit $(B_i)_{i=1}^n$ une partition de $\Omega$ avec $\Prob(B_i) > 0$. Pour tout événement $A$
-  de probabilité non nulle :
+  de probabilité non nulle:
   \[
     \Prob(B_k \mid A) = \frac{\Prob(A \mid B_k)\,\Prob(B_k)}{\displaystyle\sum_{i=1}^n \Prob(A \mid B_i)\,\Prob(B_i)}.
   \]
@@ -147,14 +162,14 @@ des lancers). La probabilité conditionnelle formalise cela.
 \subsection{Variables aléatoires}
  
 \begin{defi}[Variable aléatoire discrète]
-  Une variable aléatoire discrète $X$ est une application $X : \Omega \to \mathbb{R}$
+  Une variable aléatoire discrète $X$ est une application $X: \Omega \to \mathbb{R}$
   prenant un nombre fini ou dénombrable de valeurs. Sa loi est donnée par les probabilités
   $\Prob(X = x_k)$.
 \end{defi}
  
 \begin{defi}[Loi binomiale $\mathcal{B}(n,p)$]
   Si l'on répète $n$ fois une épreuve de Bernoulli indépendante (succès avec probabilité $p$),
-  le nombre $X$ de succès suit la loi $\mathcal{B}(n,p)$ :
+  le nombre $X$ de succès suit la loi $\mathcal{B}(n,p)$:
   \[
     \Prob(X = k) = \binom{n}{k} p^k (1-p)^{n-k}, \quad k = 0, 1, \ldots, n.
   \]
@@ -162,7 +177,7 @@ des lancers). La probabilité conditionnelle formalise cela.
  
 \begin{ex}
   Un joueur mise 10 fois sur "Rouge" à la roulette européenne ($p = 18/37$).
-  La probabilité de gagner exactement 6 fois est :
+  La probabilité de gagner exactement 6 fois est:
   \[
     \Prob(X = 6) = \binom{10}{6}\!\left(\tfrac{18}{37}\right)^6\!\left(\tfrac{19}{37}\right)^4
     \approx 20{,}5\%.
@@ -176,7 +191,7 @@ des lancers). La probabilité conditionnelle formalise cela.
 \subsection{Espérance mathématique}
  
 \begin{defi}[Espérance]
-  L'\emph{espérance} d'une variable aléatoire discrète $X$ est :
+  L'\emph{espérance} d'une variable aléatoire discrète $X$ est:
   \[
     \E[X] = \sum_k x_k\,\Prob(X = x_k).
   \]
@@ -184,7 +199,7 @@ des lancers). La probabilité conditionnelle formalise cela.
 \end{defi}
  
 \begin{prop}[Propriétés]
-  Pour tous réels $a, b$ et toutes variables aléatoires $X, Y$ :
+  Pour tous réels $a, b$ et toutes variables aléatoires $X, Y$:
   \begin{itemize}[noitemsep]
     \item $\E[aX + b] = a\E[X] + b$ \quad (linéarité) ;
     \item $\E[X + Y] = \E[X] + \E[Y]$ \quad (additivité, sans condition d'indépendance) ;
@@ -195,7 +210,7 @@ des lancers). La probabilité conditionnelle formalise cela.
 \subsection{Avantage de la maison}
  
 \begin{defi}[House Edge]
-  Pour un jeu de gain aléatoire $G$ (pour une mise unitaire), l'\emph{avantage de la maison} est :
+  Pour un jeu de gain aléatoire $G$ (pour une mise unitaire), l'\emph{avantage de la maison} est:
   \[
     \mathrm{HE} = -\E[G] \times 100\%.
   \]
@@ -204,7 +219,7 @@ des lancers). La probabilité conditionnelle formalise cela.
  
 \begin{ex}[Roulette européenne, pari en plein]
   La roulette européenne a 37 cases. Miser sur un numéro rapporte $+35$ si ce numéro sort,
-  $-1$ sinon :
+  $-1$ sinon:
   \[
     \E[G] = 35 \cdot \frac{1}{37} + (-1) \cdot \frac{36}{37} = -\frac{1}{37} \approx -0{,}027.
   \]
@@ -212,7 +227,7 @@ des lancers). La probabilité conditionnelle formalise cela.
 \end{ex}
  
 \begin{prop}[Universalité du House Edge à la roulette]
-  Pour tout pari couvrant $k$ numéros (gain $\frac{36-k}{k}$ en cas de victoire) :
+  Pour tout pari couvrant $k$ numéros (gain $\frac{36-k}{k}$ en cas de victoire):
   \[
     \E[G] = \frac{36-k}{k} \cdot \frac{k}{37} - \frac{37-k}{37} = -\frac{1}{37},
   \]
@@ -249,8 +264,8 @@ des lancers). La probabilité conditionnelle formalise cela.
  
 \begin{ex}
   Un pari en plein et un pari simple ont la même espérance ($-1/37$), mais des variances très
-  différentes : $\Var(G_{\text{plein}}) \approx 33{,}2$ contre $\Var(G_{\text{simple}}) \approx 1$.
-  Les gains du pari en plein sont bien plus irréguliers : on peut gagner beaucoup, mais rarement.
+  différentes: $\Var(G_{\text{plein}}) \approx 33{,}2$ contre $\Var(G_{\text{simple}}) \approx 1$.
+  Les gains du pari en plein sont bien plus irréguliers: on peut gagner beaucoup, mais rarement.
 \end{ex}
  
 \newpage
@@ -261,7 +276,7 @@ des lancers). La probabilité conditionnelle formalise cela.
  
 \begin{theo}[Loi des grands nombres faible]
   Soient $(X_i)$ des variables aléatoires i.i.d. d'espérance $\mu$.
-  Pour tout $\varepsilon > 0$ :
+  Pour tout $\varepsilon > 0$:
   \[
     \Prob\!\left(\left|\frac{1}{n}\sum_{i=1}^n X_i - \mu\right| > \varepsilon\right)
     \xrightarrow[n\to\infty]{} 0.
@@ -271,7 +286,7 @@ des lancers). La probabilité conditionnelle formalise cela.
  
 \begin{proof}[Preuve (via Bienaymé-Chebyshev)]
   Si $\Var(X_1) = \sigma^2 < \infty$, alors $\Var\!\left(\bar{X}_n\right) = \sigma^2/n$.
-  L'inégalité de Bienaymé-Chebyshev (voir annexe A) donne :
+  L'inégalité de Bienaymé-Chebyshev (voir annexe A) donne:
   \[
     \Prob\!\left(|\bar{X}_n - \mu| > \varepsilon\right)
     \leq \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{} 0.
@@ -286,7 +301,7 @@ sur le long terme.
  
 \begin{theo}[Théorème central limite]
   Soient $(X_i)$ i.i.d. d'espérance $\mu$ et de variance $\sigma^2 < \infty$.
-  Posons $S_n = \sum_{i=1}^n X_i$. Alors :
+  Posons $S_n = \sum_{i=1}^n X_i$. Alors:
   \[
     \frac{S_n - n\mu}{\sigma\sqrt{n}} \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{N}(0,1).
   \]
@@ -295,11 +310,11 @@ sur le long terme.
 \begin{ex}
   Pour la roulette européenne (simple chance, $\mu = -1/37$, $\sigma \approx 1$), le gain total
   après $n$ parties suit approximativement une loi $\mathcal{N}(n\mu,\, n\sigma^2)$. Pour annuler
-  la perte moyenne $n|\mu|$, il faudrait une fluctuation positive de $n|\mu|$, soit en écarts-types :
+  la perte moyenne $n|\mu|$, il faudrait une fluctuation positive de $n|\mu|$, soit en écarts-types:
   \[
     \frac{n|\mu|}{\sigma\sqrt{n}} = \frac{|\mu|\sqrt{n}}{\sigma} \xrightarrow{} +\infty.
   \]
-  La probabilité d'un tel événement tend vers $0$ : plus on joue, moins on a de chances d'être
+  La probabilité d'un tel événement tend vers $0$: plus on joue, moins on a de chances d'être
   dans le positif.
 \end{ex}
  
@@ -315,21 +330,21 @@ la main du joueur et la carte visible du croupier.
  
 \begin{defi}[Stratégie de base]
   La \emph{stratégie de base} est la règle de décision optimale en chaque situation,
-  calculée par programmation dynamique. Elle réduit le House Edge à :
+  calculée par programmation dynamique. Elle réduit le House Edge à:
   \[
     \mathrm{HE}_{\text{Blackjack}} \approx 0{,}5\%.
   \]
 \end{defi}
  
 \paragraph{Comptage de cartes.}
-La méthode Hi-Lo attribue un score $c_i$ à chaque carte vue :
+La méthode Hi-Lo attribue un score $c_i$ à chaque carte vue:
 \[
   c_i = \begin{cases} +1 & \text{si } v_i \in \{2,3,4,5,6\}, \\ 0 & \text{si } v_i \in \{7,8,9\}, \\ -1 & \text{sinon.} \end{cases}
 \]
 Le \emph{vrai compte} est $\mathrm{TC} = \dfrac{\sum_i c_i}{\text{demi-sabots restants}}$.
  
 \begin{prop}
-  L'avantage du joueur évolue approximativement comme :
+  L'avantage du joueur évolue approximativement comme:
   \[
     \text{Avantage} \approx -0{,}5\% + 0{,}5\% \times \mathrm{TC}.
   \]
@@ -349,18 +364,18 @@ probabilité de gagner aux enjeux du pot.
  
 \begin{ex}[Tirage couleur au Texas Hold'em]
   Après le flop, un joueur a 4 cartes de cœur. Il reste 2 cartes à venir, $N = 47$ inconnues
-  dont $k = 9$ outs. La probabilité de réaliser la couleur est :
+  dont $k = 9$ outs. La probabilité de réaliser la couleur est:
   \[
     p = 1 - \frac{\binom{38}{2}}{\binom{47}{2}} = 1 - \frac{703}{1081} \approx 35\%.
   \]
-  Avec un pot de $100\,\text{\texteuro}$ et une mise à égaler de $20\,\text{\texteuro}$ :
+  Avec un pot de $100\,\text{\texteuro}$ et une mise à égaler de $20\,\text{\texteuro}$:
   $\mathrm{PO} = 20/120 \approx 16{,}7\% < 35\%$. L'appel est rentable.
 \end{ex}
  
 \subsection{La Loterie}
  
-\begin{ex}[Loto français : 5/49 + 1/10]
-  La probabilité de remporter le jackpot est :
+\begin{ex}[Loto français: 5/49 + 1/10]
+  La probabilité de remporter le jackpot est:
   \[
     p_{\text{jackpot}} = \frac{1}{\binom{49}{5} \times 10} = \frac{1}{19\,068\,840} \approx 5{,}2 \times 10^{-8}.
   \]
@@ -402,15 +417,15 @@ Le joueur vise une fortune cible $N$ (pour arrêter de jouer) ou est ruiné si $
  
 \begin{theo}[Probabilité de ruine]
   Notons $\psi(s) = \Prob(\text{ruine} \mid S_0 = s)$. Par la propriété de Markov, $\psi$
-  vérifie la récurrence :
+  vérifie la récurrence:
   \[
     \psi(s) = p\,\psi(s+1) + q\,\psi(s-1), \quad \psi(0) = 1, \quad \psi(N) = 0.
   \]
-  Pour $p \neq q$, la solution est :
+  Pour $p \neq q$, la solution est:
   \[
     \psi(s) = \frac{(q/p)^s - (q/p)^N}{1 - (q/p)^N}.
   \]
-  Quand $N \to +\infty$ et $p < q$ : $\psi(s) \to 1$.
+  Quand $N \to +\infty$ et $p < q$: $\psi(s) \to 1$.
   \textbf{La ruine est certaine quel que soit le capital de départ.}
 \end{theo}
  
@@ -422,7 +437,7 @@ Le joueur vise une fortune cible $N$ (pour arrêter de jouer) ou est ruiné si $
  
 \begin{ex}
   Un joueur entre avec $s = 100\,\text{\texteuro}$ et veut atteindre $N = 200\,\text{\texteuro}$
-  en jouant sur Rouge/Noir ($p = 18/37$, $q/p \approx 1{,}056$) :
+  en jouant sur Rouge/Noir ($p = 18/37$, $q/p \approx 1{,}056$):
   \[
     \psi(100) \approx 1 - e^{-5{,}4} \approx 99{,}5\%.
   \]
@@ -432,7 +447,7 @@ Le joueur vise une fortune cible $N$ (pour arrêter de jouer) ou est ruiné si $
 \subsection{Temps moyen avant la ruine}
  
 \begin{prop}
-  Pour $p < 1/2$ et $N \to \infty$, le nombre espéré de parties avant la ruine est :
+  Pour $p < 1/2$ et $N \to \infty$, le nombre espéré de parties avant la ruine est:
   \[
     T_s = \frac{s}{q - p}.
   \]
@@ -450,7 +465,7 @@ Le joueur vise une fortune cible $N$ (pour arrêter de jouer) ou est ruiné si $
   Il s'arrête à la première victoire.
 \end{defi}
  
-Si la première victoire arrive au $n$-ième essai, le gain net est :
+Si la première victoire arrive au $n$-ième essai, le gain net est:
 \[
   G = 2^{n-1} - (1 + 2 + \cdots + 2^{n-2}) = 2^{n-1} - (2^{n-1}-1) = 1\,\text{\texteuro}.
 \]
@@ -459,7 +474,7 @@ la perte cumulée est $L_n = 2^n - 1$. Pour $n = 10$ (probabilité $\approx 0{,}
 il faudrait miser $1\,024\,\text{\texteuro}$ pour gagner $1\,\text{\texteuro}$.
  
 \begin{theo}[Théorème d'arrêt de Doob]
-  Pour tout jeu de gain espéré $\mu < 0$ et tout temps d'arrêt $\tau$ avec $\E[\tau] < \infty$ :
+  Pour tout jeu de gain espéré $\mu < 0$ et tout temps d'arrêt $\tau$ avec $\E[\tau] < \infty$:
   \[
     \E[S_\tau] = s + \E[\tau]\cdot\mu < s.
   \]
@@ -477,7 +492,7 @@ Dans les rares cas où $\E[G] > 0$ (paris sportifs, certaines situations au Blac
 il reste à choisir \emph{combien} miser.
  
 \begin{defi}[Critère de Kelly]
-  Pour un pari à cote $b$ et probabilité de succès $p$, la fraction optimale de la fortune est :
+  Pour un pari à cote $b$ et probabilité de succès $p$, la fraction optimale de la fortune est:
   \[
     f^* = p - \frac{1-p}{b}.
   \]
@@ -485,7 +500,7 @@ il reste à choisir \emph{combien} miser.
 \end{defi}
  
 \begin{rem}
-  Si $\E[G] < 0$, alors $f^* < 0$ : la stratégie optimale est de ne pas jouer du tout.
+  Si $\E[G] < 0$, alors $f^* < 0$: la stratégie optimale est de ne pas jouer du tout.
 \end{rem}
  
 \newpage
@@ -520,7 +535,7 @@ pourquoi c'est impossible.
 \section{Inégalité de Bienaymé-Chebyshev}
  
 \begin{theo}[Bienaymé-Chebyshev]
-  Pour toute variable aléatoire $X$ d'espérance $\mu$ et de variance $\sigma^2$, pour tout $\varepsilon > 0$ :
+  Pour toute variable aléatoire $X$ d'espérance $\mu$ et de variance $\sigma^2$, pour tout $\varepsilon > 0$:
   \[
     \Prob(|X - \mu| \geq \varepsilon) \leq \frac{\sigma^2}{\varepsilon^2}.
   \]
@@ -535,7 +550,7 @@ pourquoi c'est impossible.
 \end{proof}
  
 \begin{prop}
-  Après $n$ parties de gain moyen $\mu < 0$ et variance $\sigma^2$ :
+  Après $n$ parties de gain moyen $\mu < 0$ et variance $\sigma^2$:
   \[
     \Prob(S_n > 0) \leq \frac{\sigma^2}{n\mu^2} \xrightarrow[n\to\infty]{} 0.
   \]

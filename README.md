@@ -1,2 +1,2 @@
 # LATEX
-JEUX
+Probabilités dans les jeux d'argent {Licence 2 Math (MIM)} (Siammour Yanis, Takbou Yanis, Makhtour Adem). À travers les outils classiques des probabilités (espérance, loi des grands nombres, marches aléatoires), ce rapport analyse mathématiquement pourquoi les jeux de casino sont structurellement défavorables au joueur : le House Edge garantit les gains du casino sur le long terme, la ruine du joueur est certaine dès que p < 1/2, et aucune stratégie de mise ne peut renverser cet avantage
